@@ -17,6 +17,14 @@ Then:
 - `/make-video "Launch video for our AI invoice scanner, dark, 45 s"`   build from an idea
 - `/make-video https://yourproduct.com`   capture the brand and build from the site
 
+No sudo for FFmpeg? Install static binaries per user:
+```bash
+mkdir -p ~/.local/bin /tmp/ff && cd /tmp/ff && npm init -y >/dev/null && npm i ffmpeg-static ffprobe-static
+cp node_modules/ffmpeg-static/ffmpeg ~/.local/bin/ && cp node_modules/ffprobe-static/bin/linux/x64/ffprobe ~/.local/bin/
+export PATH=$HOME/.local/bin:$PATH
+```
+For faster renders install chrome-headless-shell: `npx @puppeteer/browsers install chrome-headless-shell@158.0.8127.88`.
+
 ## Pipeline
 `Intake → Theme lock → Story and storyboard (you approve) → Assets (cuts, voice, music, product captures) → Build (HyperFrames + registry effects) → QA gate → Render`
 
@@ -36,4 +44,4 @@ The full procedure is `.claude/skills/video-pipeline/SKILL.md`. Quality bar: `pl
 - Engine: HyperFrames (HTML + GSAP, Apache-2.0), chosen over Remotion to avoid its commercial license limits.
 - Footage transcription is local by default (`npx hyperframes transcribe`). An ElevenLabs key is only for the video-use Scribe path.
 - The HyperFrames skills ask to send a small usage note; the agent will tell you and you can say no (see `CLAUDE.md`).
-- Status: scaffolded from the upstream skills. Run one real video end to end and tune the themes to your taste.
+- Status: smoke-tested with a 12 s Route B video (scaffold, lint, check, snapshots, draft render, frame review). Footage editing (Route A) and voiceover/music are not yet tested.

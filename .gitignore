@@ -12,3 +12,4 @@ output/*
 *.mov
 *.log
 __pycache__/
+.qa-check.json
