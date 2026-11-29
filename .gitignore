@@ -1,0 +1,14 @@
+node_modules/
+.env
+.DS_Store
+.hyperframes/
+inputs/*
+projects/*
+output/*
+!inputs/.gitkeep
+!projects/.gitkeep
+!output/.gitkeep
+*.mp4
+*.mov
+*.log
+__pycache__/
